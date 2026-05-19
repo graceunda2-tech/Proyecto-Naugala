@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naugala | Agencia Nautica Naugala</title>
+    <style>
+        /* Estilos Globales y Tipografía (Estilo Limpio e Institucional) */
+        :root {
+            --primary-blue: #0A2540;
+            --ocean-blue: #0076B6;
+            --accent-gold: #D4AF37;
+            --bg-light: #F8F9FA;
+            --text-dark: #2D3748;
+            --text-light: #FFFFFF;
+            --border-color: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* Encabezado y Navegación */
+        header {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-area h1 {
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            color: var(--text-light);
+        }
+
+        .logo-area span {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            display: block;
+            font-style: italic;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Sección Hero (Bienvenida Emocional) */
+        .hero {
+            background: linear-gradient(rgba(10, 37, 64, 0.75), rgba(10, 37, 64, 0.85)), url('logo.jpg') no-repeat center center/cover;
+            color: var(--text-light);
+            padding: 8rem 5% 6rem 5%;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #E2E8F0;
+        }
+
+        .btn-cta {
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-cta:hover {
+            background-color: #F39C12;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 5%;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h3 {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--ocean-blue);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Grid de Características / Servicios */
+        .grid-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h4 {
+            color: var(--ocean-blue);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Sección de Historia y Relevo Generacional */
+        .about-split {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        /* Formulario de Contacto Académico/Comercial */
+        .contact-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        /* Sección de Testimonios Reales */
+        .testimonials {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .testimonial-item {
+            flex: 1;
+            min-width: 280px;
+            background: #FFF;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .testimonial-item p {
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-item span {
+            font-weight: bold;
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+        }
+
+        /* Pie de Página */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            text-align: center;
+            padding: 3rem 5%;
+            margin-top: 4rem;
+        }
+
+        .footer-socials {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-socials a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: 500;
+        }
+
+        .footer-socials a:hover {
+            color: var(--accent-gold);
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            color: #A0AEC0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado Corporativo -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <h1>Agencia Nautica Naugala</h1>
+                <span>Agencia Naviera Boutique</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#historia">Nuestra Historia</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección Hero / Propuesta de Valor Principal -->
+    <div class="hero" id="inicio">
+        <div class="hero-content">
+            <h2>Bienvenidos a Galápagos. "Más que un servicio, una experiencia"</h2>
+            <p>Más de 20 años de experiencia marítima en San Cristóbal, combinando el profesionalismo naviero con la calidez y hospitalidad de nuestra familia.</p>
+            <a href="#contacto" class="btn-cta">Planifica tu Viaje</a>
+        </div>
+    </div>
+
+    <!-- Contenido Principal del Prototipo -->
+    <div class="container">
+
+        <!-- Sección de Servicios Integrados (Diferenciación Competitiva) -->
+        <section id="servicios">
+            <h3>Nuestros Servicios Diferenciados</h3>
+            <div class="grid-services">
+                <div class="card">
+                    <h4>Atención Personalizada</h4>
+                    <p>Acompañamiento cercano y humano en cada etapa de tu viaje, adaptándonos completamente a tus necesidades individuales.</p>
+                </div>
+                <div class="card">
+                    <h4>Experiencias Locales Auténticas</h4>
+                    <p>Diseño de itinerarios guiados por la experiencia local de más de dos décadas recorriendo los mares de Galápagos.</p>
+                </div>
+                <div class="card">
+                    <h4>Coordinación de Tours Navieros</h4>
+                    <p>Logística y gestión marítima profesional con la seguridad, confianza y respaldo que solo una empresa familiar consolidada puede ofrecer.</p>
+                </div>
+                <div class="card">
+                    <h4>Atención Bilingüe</h4>
+                    <p>Comunicación fluida y profesional en español e inglés para asistir eficientemente a turistas nacionales e internacionales.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Historia de la Empresa (Ventaja Emocional del Relevo Generacional) -->
+        <section id="historia">
+            <h3>Nuestra Historia y Esencia Familiar</h3>
+            <div class="about-split">
+                <div class="about-text">
+                    <p>Fundada en la isla de San Cristóbal, <strong>Naugala</strong> nació del esfuerzo y la pasión de nuestro fundador por el mar y el servicio turístico. Durante más de dos décadas, hemos construido relaciones humanas profundas basadas exclusivamente en la recomendación de boca en boca de quienes nos visitan.</p>
+                    <p>Hoy, el negocio se moderniza bajo el liderazgo de la nueva generación familiar. Asumimos el compromiso estratégico de digitalizar y profesionalizar nuestros procesos comerciales y organizacionales, preservando intacto el legado de hospitalidad, cercanía y el concepto fundamental que nos define: <em>hacerte sentir que nuestra casa es tu casa</em>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Testimonios Reales (Validación de Marca) -->
+        <section id="testimonios">
+            <h3>Lo que dicen nuestros clientes</h3>
+            <div class="testimonials">
+                <div class="testimonial-item">
+                    <p>"La mejor experiencia en San Cristóbal. El trato familiar y el conocimiento local marcaron por completo la diferencia en nuestro viaje."</p>
+                    <span>— Turista Nacional</span>
+                </div>
+                <div class="testimonial-item">
+                    <p>"An authentic human connection and seamless maritime coordination. They truly make you feel at home in Galápagos."</p>
+                    <span>— Turista Internacional</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Captación Comercial (Formulario de Contacto / Registro de Base de Datos) -->
+        <section id="contacto" class="contact-section">
+            <h3>Planifica tu Experiencia Boutique</h3>
+            <p style="margin-bottom: 1.5rem; color: #4A5568;">Completa el siguiente formulario para recibir una propuesta personalizada. Este registro nos ayuda a brindarte un seguimiento exclusivo e integrarte a nuestra base de datos de clientes preferentes.</p>
+            
+            <form onsubmit="event.preventDefault(); alert('Prototipo: Datos listos para la Base de Datos Organizacional.');">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" placeholder="Ej. Juan Pérez" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo Electrónico:</label>
+                    <input type="email" id="email" placeholder="ejemplo@correo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="servicio">Servicio de Interés:</label>
+                    <select id="servicio">
+                        <option value="tours">Coordinación de Tours Marítimos</option>
+                        <option value="personalizado">Servicio Premium Personalizado</option>
+                        <option value="asesoria">Acompañamiento Turístico Local</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Detalles de tu viaje (Fechas, número de pasajeros, requerimientos):</label>
+                    <textarea id="mensaje" rows="4" placeholder="Cuéntanos cómo podemos ayudarte..."></textarea>
+                </div>
+                <button type="submit" class="btn-cta" style="width: 100%;">Enviar Solicitud e Iniciar Seguimiento</button>
+            </form>
+        </section>
+
+    </div>
+
+    <!-- Pie de Página Digital Integrado -->
+    <footer>
+        <div class="footer-socials">
+            <a href="#" onclick="alert('Enlace simulado a Instagram corporativo')">Instagram</a> | 
+            <a href="#" onclick="alert('Enlace simulado a Facebook corporativo')">Facebook</a> | 
+            <a href="#" onclick="alert('Enlace simulado a WhatsApp Business')">WhatsApp Business</a>
+        </div>
+        <p>© 2026 NAUGALA - Agencia Naviera Boutique. San Cristóbal, Galápagos, Ecuador.</p>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: #718096;">Prototipo de Innovación Organizacional y Comercial para Reactivación Empresarial.</p>
+    </footer>
+
+</body>
+</html>
